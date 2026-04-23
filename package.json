@@ -1,0 +1,27 @@
+{
+  "name": "author-pipeline",
+  "version": "1.0.0",
+  "description": "Claude-powered CLI that turns messy author briefs into publishing project plans, timelines, and client emails.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check src/parser.js && node --check src/promptLoader.js && node --check src/anthropicClient.js && node --check src/planner.js && node --check src/timeline.js && node --check src/emailer.js && node --check src/formatter.js"
+  },
+  "keywords": [
+    "automation",
+    "anthropic",
+    "claude",
+    "publishing",
+    "cli"
+  ],
+  "author": "Anish Krishnan",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.68.0",
+    "dotenv": "^17.2.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
