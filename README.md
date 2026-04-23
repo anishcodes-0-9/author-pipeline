@@ -229,14 +229,14 @@ The three model calls are executed with `Promise.all()` so they run concurrently
 
 ## Error Handling
 
-| Case | Behavior |
-| --- | --- |
-| Missing API key | Stops with a clear setup message |
-| Empty brief | Stops before calling OpenAI |
-| Long brief | Trims input before sending it to OpenAI |
-| Malformed plan JSON | Saves the raw plan response with a warning |
-| One generation fails | Saves the other successful artifacts |
-| Missing output folder | Recreates the output folder automatically |
+| Case                  | Behavior                                   |
+| --------------------- | ------------------------------------------ |
+| Missing API key       | Stops with a clear setup message           |
+| Empty brief           | Stops before calling OpenAI                |
+| Long brief            | Trims input before sending it to OpenAI    |
+| Malformed plan JSON   | Saves the raw plan response with a warning |
+| One generation fails  | Saves the other successful artifacts       |
+| Missing output folder | Recreates the output folder automatically  |
 
 ## Validation
 
@@ -297,17 +297,6 @@ Never commit a real OpenAI API key.
 - Add batch processing for multiple author briefs
 - Add saved run metadata
 
-## Demo Walkthrough
-
-A strong demo should show:
-
-1. A messy author brief in `examples/messy-brief.txt`.
-2. The CLI running with `npm run demo`.
-3. The terminal previews for the project plan, timeline, and client email.
-4. The saved Markdown files in `output/`.
-5. The editable prompt files in `prompts/`.
-6. The `.env.example` and `.gitignore` files to show safe configuration.
-
-## Portfolio Summary
+## Summary
 
 Built a publishing pipeline automation in Node.js using the OpenAI Responses API. The tool accepts a raw author brief, runs three parallel AI calls for a project plan, timeline, and client email draft, and saves production-ready Markdown artifacts. The prompt-as-config structure allows non-engineers to adjust output behavior without changing application code.
