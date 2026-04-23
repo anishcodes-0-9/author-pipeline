@@ -72,6 +72,7 @@ async function settleArtifact(label, promise) {
 async function main() {
   printWelcome();
 
+  const startedAt = Date.now();
   const rawBrief = await collectInput();
   const normalizedBrief = normalizeBrief(rawBrief);
 
@@ -110,7 +111,8 @@ async function main() {
     projectPlan,
     timeline,
     clientEmail,
-    savedFiles
+    savedFiles,
+    runtimeMs: Date.now() - startedAt
   });
 }
 

@@ -1,10 +1,7 @@
 node_modules/
 .env
+.env.save
+*.save
 output/*
 !output/.gitkeep
 .DS_Store
-
-.env.save
-
-.env.save
-*.save

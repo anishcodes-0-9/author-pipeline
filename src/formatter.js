@@ -85,6 +85,29 @@ ${result.error || "Unknown error"}
 `;
 }
 
+function previewText(text, maxChars = 900) {
+  const normalized = String(text || "").trim();
+
+  if (normalized.length <= maxChars) {
+    return normalized;
+  }
+
+  return `${normalized.slice(0, maxChars).trim()}...`;
+}
+
+function previewProjectPlan(projectPlan) {
+  if (!projectPlan.ok) {
+    return formatFailedArtifact("Project Plan", projectPlan);
+  }
+
+  return formatProjectPlan(projectPlan);
+}
+
+function printArtifactPreview(title, content) {
+  console.log(`\n--- ${title} Preview ---`);
+  console.log(previewText(content));
+}
+
 export async function saveArtifacts({ projectPlan, timeline, clientEmail }) {
   const outputDir = path.join(process.cwd(), "output");
   await mkdir(outputDir, { recursive: true });
@@ -124,7 +147,7 @@ export async function saveArtifacts({ projectPlan, timeline, clientEmail }) {
   return saved;
 }
 
-export function printRunSummary({ normalizedBrief, projectPlan, timeline, clientEmail, savedFiles }) {
+export function printRunSummary({ normalizedBrief, projectPlan, timeline, clientEmail, savedFiles, runtimeMs }) {
   console.log("\nAuthor Pipeline Complete\n");
 
   if (normalizedBrief.wasTrimmed) {
@@ -141,6 +164,14 @@ export function printRunSummary({ normalizedBrief, projectPlan, timeline, client
   for (const [name, ok] of statuses) {
     console.log(`- ${name}: ${ok ? "Generated" : "Generated with warning"}`);
   }
+
+  if (typeof runtimeMs === "number") {
+    console.log(`\nRun time: ${(runtimeMs / 1000).toFixed(1)}s`);
+  }
+
+  printArtifactPreview("Project Plan", previewProjectPlan(projectPlan));
+  printArtifactPreview("Timeline", timeline.ok ? timeline.rawText : formatFailedArtifact("Timeline", timeline));
+  printArtifactPreview("Client Email", clientEmail.ok ? clientEmail.rawText : formatFailedArtifact("Client Email", clientEmail));
 
   console.log("\nSaved files:");
   for (const file of savedFiles) {
