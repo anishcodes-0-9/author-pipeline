@@ -2,7 +2,7 @@ import "dotenv/config";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
-import { createAnthropicClient } from "./src/anthropicClient.js";
+import { createOpenAIClient } from "./src/openaiClient.js";
 import { normalizeBrief } from "./src/parser.js";
 import { generateProjectPlan } from "./src/planner.js";
 import { generateTimeline } from "./src/timeline.js";
@@ -11,17 +11,22 @@ import { printRunSummary, saveArtifacts } from "./src/formatter.js";
 
 function printWelcome() {
   console.log("\nAuthor Brief -> Publishing Pipeline");
-  console.log("Paste a messy author brief, then press Enter twice to generate artifacts.\n");
+
+  if (input.isTTY) {
+    console.log("Paste a messy author brief. Type END on its own line when finished.\n");
+  } else {
+    console.log("Reading author brief from stdin...\n");
+  }
 }
 
-async function collectMultilineInput() {
+async function collectInteractiveInput() {
   const rl = readline.createInterface({ input, output });
   const lines = [];
 
   try {
     while (true) {
       const line = await rl.question(lines.length === 0 ? "> " : "");
-      if (line.trim() === "") {
+      if (line.trim().toUpperCase() === "END") {
         break;
       }
 
@@ -32,6 +37,24 @@ async function collectMultilineInput() {
   }
 
   return lines.join("\n");
+}
+
+async function collectPipedInput() {
+  const chunks = [];
+
+  for await (const chunk of input) {
+    chunks.push(chunk);
+  }
+
+  return Buffer.concat(chunks).toString("utf8");
+}
+
+async function collectInput() {
+  if (input.isTTY) {
+    return collectInteractiveInput();
+  }
+
+  return collectPipedInput();
 }
 
 async function settleArtifact(label, promise) {
@@ -49,7 +72,7 @@ async function settleArtifact(label, promise) {
 async function main() {
   printWelcome();
 
-  const rawBrief = await collectMultilineInput();
+  const rawBrief = await collectInput();
   const normalizedBrief = normalizeBrief(rawBrief);
 
   if (!normalizedBrief.brief) {
@@ -61,7 +84,7 @@ async function main() {
   let client;
 
   try {
-    client = createAnthropicClient();
+    client = createOpenAIClient();
   } catch (error) {
     console.error(`\n${error.message}\n`);
     process.exitCode = 1;

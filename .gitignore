@@ -3,3 +3,8 @@ node_modules/
 output/*
 !output/.gitkeep
 .DS_Store
+
+.env.save
+
+.env.save
+*.save

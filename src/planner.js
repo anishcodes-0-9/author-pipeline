@@ -1,4 +1,4 @@
-import { callClaude } from "./anthropicClient.js";
+import { callModel } from "./openaiClient.js";
 import { loadPrompt } from "./promptLoader.js";
 
 function extractJson(text) {
@@ -21,11 +21,11 @@ function extractJson(text) {
 export async function generateProjectPlan({ client, brief }) {
   const systemPrompt = await loadPrompt("plan.txt");
 
-  const rawText = await callClaude({
+  const rawText = await callModel({
     client,
     systemPrompt,
     userPrompt: `Raw author brief:\n\n${brief}`,
-    maxTokens: 1800
+    maxOutputTokens: 1800
   });
 
   try {

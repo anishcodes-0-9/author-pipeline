@@ -17,7 +17,7 @@ function formatProjectPlan(result) {
   if (!result.ok) {
     return `# Project Plan
 
-> Warning: Claude returned a response, but it could not be parsed as valid JSON.
+> Warning: OpenAI returned a response, but it could not be parsed as valid JSON.
 
 ## Parser Error
 
@@ -128,7 +128,7 @@ export function printRunSummary({ normalizedBrief, projectPlan, timeline, client
   console.log("\nAuthor Pipeline Complete\n");
 
   if (normalizedBrief.wasTrimmed) {
-    console.log("Note: The brief was longer than 8,000 characters and was trimmed before sending to Claude.\n");
+    console.log("Note: The brief was longer than 8,000 characters and was trimmed before sending to OpenAI.\n");
   }
 
   const statuses = [
